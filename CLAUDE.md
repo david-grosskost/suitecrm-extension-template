@@ -26,6 +26,8 @@ n'est pas installé, demande à la personne de l'installer (Claude Code :
 - **Aucun secret** dans le code, les tests, les commits ou la conversation.
 - Code, commentaires et messages de commit **en anglais** (Conventional Commits :
   `feat: …`, `fix: …`) ; libellés et textes visibles par l'utilisateur **en français**.
+- Nom de l'extension (slug, dépôt, paquet) **en anglais uniquement**
+  (`french-company-fields`, pas `pack-entreprise-fr`).
 
 ## Où mettre quoi
 
@@ -34,7 +36,7 @@ n'est pas installé, demande à la personne de l'installer (Claude Code :
 | `legacy/Extension/…` | `public/legacy/custom/Extension/…` | déclarations (hooks, champs, libellés), assemblées à la réparation rapide ; le slug dans chaque nom de fichier |
 | `legacy/include/<slug>/` | `public/legacy/custom/include/<slug>/` | les classes PHP : toute la logique, testée sans SuiteCRM |
 | `legacy/themes/<Nom>/` | `public/legacy/custom/themes/<Nom>/` | un thème propre à l'extension |
-| `backend/`, `config/` | `extensions/<Nom>/` | la couche SuiteCRM 8 (Symfony) ; `<Nom>` : le slug en PascalCase |
+| `backend/`, `config/` | `extensions/<Nom>/` | la couche SuiteCRM 8 (Symfony) ; `<Nom>` : le slug en PascalCase ; classes `App\Extension\<Nom>\backend\…`, services dans `config/services/<slug>.yaml` |
 | `app/` → `public/` | `extensions/<Nom>/public/` | le module Angular (`make front@build`, `public/` versionné) |
 | `database/install.php`, `uninstall.php` | — | lancés une seule fois à l'installation, et à la désinstallation |
 | `database/seeders/<slug>/` | catalogue de l'image | données de démo ; une classe de l'extension s'y charge depuis `custom/include/<slug>/`, jamais par un chemin relatif vers `legacy/` |
@@ -54,7 +56,8 @@ make test@unit            # tests unitaires
 
 Les quatre doivent passer avant toute pull request : la CI refait les mêmes. Les commandes,
 la CI et les règles viennent de suitecrm-devkit (version dans `composer.json`), que
-Dependabot propose de mettre à jour.
+Dependabot propose de mettre à jour : deux pull requests, `composer.json` et les workflows, à
+fusionner toutes les deux.
 
 ## Documentation
 
