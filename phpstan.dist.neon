@@ -5,6 +5,7 @@ includes:
     - vendor/david-grosskost/suitecrm-devkit/config/phpstan.neon
 
 parameters:
+    # Add backend when the extension has one (SuiteCRM 8 layer).
     paths:
         - legacy
         - tests
